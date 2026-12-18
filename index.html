@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holy Top Priority 말씀 암송 선포</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f3d2b,#0a2419);--card:light-dark(#fffdf6,#13261c);--ink:light-dark(#1b2a22,#eef3ea);--soft:light-dark(#7d8c83,#7f978a);--acc:#f3c13a;--on:light-dark(#0f3d2b,#f3c13a);--mask:light-dark(#dfe6dc,#2a4034);--bad:light-dark(#c2410c,#fb923c);--ok:light-dark(#15803d,#86efac);--dark:#14281d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#f4f1e4;font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header,main{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:20px}
+.wk{margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid #fff;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.htp{font-weight:700;font-size:17px;color:#fff}
+.htp b{font-weight:700}
+h1{margin:2px 0 14px;font:700 clamp(28px,6vw,40px)/1.1 'Gowun Batang',serif;color:#fff}
+.tabs,.seg{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:14px}
+.tabs button,.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:#dfe9e0;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.tabs .on,.seg .on{background:var(--acc);color:var(--dark)}
+main{padding-bottom:40px}
+.bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;margin:18px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-weight:700;font-size:17px}
+#dots{display:flex;gap:6px}
+#dots b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.35);color:#cfdccf;font-size:15px}
+#dots b.f{background:rgba(243,193,58,.3);border-color:transparent;color:#fff}
+#dots b.cur{background:var(--acc);border-color:var(--acc);color:var(--dark)}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:28px 22px;min-height:min(56vh,520px);display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.vn{margin:0 0 10px;color:var(--soft);font-weight:700;font-size:15px}
+.ln{word-break:keep-all;overflow-wrap:anywhere;margin:0 0 .3em;font:700 clamp(24px,5.6vw,36px)/1.45 'Gowun Batang',serif;color:var(--soft);opacity:.4;transition:opacity .2s}
+.ln.on{color:var(--on);opacity:1}
+.intro{text-align:center}
+.iref{margin:0 0 14px;font:700 clamp(30px,7.5vw,46px)/1.2 'Gowun Batang',serif;color:var(--on);word-break:keep-all}
+.isay{margin:0;font-size:clamp(17px,4.2vw,22px);font-weight:700;color:var(--ink);word-break:keep-all}
+.small .ln{font-size:clamp(17px,3.9vw,23px);margin-bottom:.1em}
+.small .vn{margin:14px 0 2px}
+.small .vn:first-child{margin-top:0}
+.ctl{display:flex;gap:10px;margin-top:14px}
+.ctl button{flex:1;min-height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:none;color:#fff;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.ctl .pri{background:var(--acc);border-color:var(--acc);color:var(--dark);flex:2}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.opt{display:flex;gap:12px 18px;flex-wrap:wrap;margin-top:16px}
+.opt label{display:flex;align-items:center;gap:8px;font-size:15px;color:#dfe9e0}
+select{font-family:inherit;font-size:16px;min-height:44px;border-radius:10px;padding:0 10px;border:0;background:#fff;color:var(--dark)}
+.hint,.note{font-size:14px;color:#a9c0b1;margin:12px 0 0}
+.done{text-align:center;cursor:default}
+.done h2{font:700 52px/1.1 'Gowun Batang',serif;color:var(--on);margin:0 0 10px}
+.done p{margin:0 0 6px;font-size:17px}
+.done .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.done button{min-height:50px;padding:0 20px;border-radius:12px;border:2px solid var(--on);background:none;color:var(--on);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.done button.pri{background:var(--on);color:var(--card)}
+#copied{font-size:14px;color:var(--soft);min-height:1.5em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.chips button{min-width:54px;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:none;color:#fff;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.chips .on{background:#fff;color:var(--dark);border-color:#fff}
+.ps{margin:0 0 14px}.ps button small{font-weight:400;opacity:.8;margin-left:4px}
+#ccard{cursor:auto;justify-content:flex-start;min-height:auto;margin-top:12px;user-select:text}
+#ccard .ln{opacity:1;color:var(--ink);font-size:clamp(20px,4.6vw,28px)}
+.w{cursor:pointer;margin-right:.25em;border-radius:5px}
+.hint-lv .w:not(.r) i,.hide-lv .w:not(.r) b,.hide-lv .w:not(.r) i{color:transparent;background:var(--mask)}
+.hide-lv .w:not(.r) b{border-radius:5px 0 0 5px}
+.hint-lv .w:not(.r) i{border-radius:0 5px 5px 0}
+.w.ok{color:var(--ok)}.w.miss{color:var(--bad);text-decoration:underline wavy}
+.w b,.w i{font-weight:inherit;font-style:normal}
+textarea{display:block;width:100%;min-height:170px;font:17px/1.6 'Noto Sans KR',sans-serif;border-radius:14px;padding:14px;border:0;margin-top:12px;background:var(--card);color:var(--ink);resize:vertical}
+#score{color:#fff;font-weight:700;font-size:17px;margin:12px 0 0}
+.lead{margin:0;color:var(--soft);font-size:15px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="말씀암송선포">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f3d2b">
+<style>
+.inst{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.inst button{width:100%;min-height:52px;border-radius:10px;border:2px solid #fff;background:none;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.inst p{margin:12px 0 0;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;word-break:keep-all}
+</style>
+</head>
+<body>
+<header>
+  <p class="wk"><span><span class="htp"><b class="h">H</b>oly <b class="t">T</b>op <b class="p">P</b>riority</span> · 말씀 암송 선포</span></p>
+  <div class="chips ps" id="ps" aria-label="말씀 고르기"></div>
+  <nav class="tabs" aria-label="모드">
+    <button id="tSay" class="on">선포하기</button>
+    <button id="tChk">확인하기</button>
+  </nav>
+</header>
+<main>
+  <section id="say">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="stage"></span><span id="dots" aria-label="반복 횟수"></span></div>
+    <div id="card" class="card" tabindex="0" aria-live="polite"></div>
+    <div class="ctl"><button id="prev">이전</button><button id="next" class="pri">다음</button></div>
+    <div class="opt">
+      <label>자동 넘김
+        <select id="auto"><option value="0">끔</option><option value="260">느리게</option><option value="190">보통</option><option value="130">빠르게</option></select>
+      </label>
+      <label>바로 가기 <select id="jump"></select></label>
+      <label>소리
+        <select id="snd"><option value="drop">물방울</option><option value="wood">나무 똑</option><option value="chime">맑은 차임</option><option value="pop">톡</option><option value="bell">종소리 띵</option><option value="0">끔</option></select>
+      </label>
+    </div>
+    <p class="hint">말씀 카드를 누르거나 → 키를 누르면 다음으로 넘어가요. 한 줄씩 3번 → 한 절 3번 → 세 절마다 이어서 2번 → 마지막에 전체 선포 순서예요.</p>
+  </section>
+
+  <section id="chk" hidden>
+    <div class="chips" id="vs"></div>
+    <div class="seg" id="lv">
+      <button data-lv="hint" class="on">첫 글자 힌트</button>
+      <button data-lv="hide">모두 가리기</button>
+      <button data-lv="type">따라 치기</button>
+    </div>
+    <div id="ccard" class="card"></div>
+    <div class="ctl" id="revealCtl"><button id="showAll">모두 보기</button><button id="hideAll">다시 가리기</button></div>
+    <div id="typeBox" hidden>
+      <textarea id="typed" placeholder="말씀을 보지 않고 외운 대로 적어 보세요"></textarea>
+      <div class="ctl"><button id="clr">지우기</button><button id="grade" class="pri">맞춰 보기</button></div>
+      <p id="score"></p>
+    </div>
+    <p class="note">가려진 어절을 누르면 하나씩 보여요. 따라 치기는 띄어쓰기와 문장부호는 빼고 어절 단위로 맞춰 봐요.</p>
+  </section>
+</main>
+<script>
+{
+// ── 말씀 목록: 새 말씀은 이 목록 끝에 같은 모양으로 더하면 돼요 ──
+// id: 영문 이름(링크 #뒤에 붙어요), tag: 버튼 이름, ref: 제목, verses: 절 번호(n)와 줄(l)
+const P=[
+ {id:'isa44',tag:'이사야 44장',sub:'',ref:'이사야 44:1~8, 28절',say:'이사야 44장 1절부터 8절, 28절 말씀',key:'htp-w13-log',
+  verses:[
+    {n:1,l:['나의 종 야곱, 내가 택한 이스라엘아','이제 들으라']},
+    {n:2,l:['너를 만들고 너를 모태에서부터 지어 낸','너를 도와 줄 여호와가 이같이 말하노라','나의 종 야곱, 내가 택한 여수룬아 두려워하지 말라']},
+    {n:3,l:['나는 목마른 자에게 물을 주며','마른 땅에 시내가 흐르게 하며','나의 영을 네 자손에게,','나의 복을 네 후손에게 부어 주리니']},
+    {n:4,l:['그들이 풀 가운데에서 솟아나기를','시냇가의 버들 같이 할 것이라']},
+    {n:5,l:['한 사람은 이르기를','나는 여호와께 속하였다 할 것이며','또 한 사람은 야곱의 이름으로 자기를 부를 것이며','또 다른 사람은 자기가 여호와께 속하였음을','그의 손으로 기록하고','이스라엘의 이름으로 존귀히 여김을 받으리라']},
+    {n:6,l:['이스라엘의 왕인 여호와,','이스라엘의 구원자인 만군의 여호와가','이같이 말하노라','나는 처음이요 나는 마지막이라','나 외에 다른 신이 없느니라']},
+    {n:7,l:['내가 영원한 백성을 세운 이후로','나처럼 외치며 알리며','나에게 설명할 자가 누구냐','있거든 될 일과 장차 올 일을','그들에게 알릴지어다']},
+    {n:8,l:['너희는 두려워하지 말며 겁내지 말라','내가 예로부터 너희에게 듣게 하지 아니하였느냐 알리지 아니하였느냐','너희는 나의 증인이라','나 외에 신이 있겠느냐','과연 반석은 없나니','다른 신이 있음을 내가 알지 못하노라']},
+    {n:28,l:['고레스에 대하여는 이르기를','내 목자라 그가 나의 모든 기쁨을 성취하리라 하며','예루살렘에 대하여는 이르기를','중건되리라 하며 성전에 대하여는','네 기초가 놓여지리라 하는 자니라']}
+  ]},
+ {id:'isa45',tag:'이사야 45장',sub:'',ref:'이사야 45:1~8절',say:'이사야 45장 1절부터 8절까지 말씀',
+  verses:[
+    {n:1,l:['여호와께서 그의 기름 부음을 받은','고레스에게 이같이 말씀하시되','내가 그의 오른손을 붙들고','그 앞에 열국을 항복하게 하며','내가 왕들의 허리를 풀어','그 앞에 문들을 열고','성문들이 닫히지 못하게 하리라']},
+    {n:2,l:['내가 너보다 앞서 가서','험한 곳을 평탄하게 하며','놋문을 쳐서 부수며 쇠빗장을 꺾고']},
+    {n:3,l:['네게 흑암 중의 보화와','은밀한 곳에 숨은 재물을 주어','네 이름을 부르는 자가','나 여호와 이스라엘의 하나님인 줄을','네가 알게 하리라']},
+    {n:4,l:['내가 나의 종 야곱,','내가 택한 자 이스라엘을 위하여','네 이름을 불러','너는 나를 알지 못하였을지라도','네게 칭호를 주었노라']},
+    {n:5,l:['나는 여호와라','나 외에 다른 이가 없나니','나 밖에 신이 없느니라','너는 나를 알지 못하였을지라도','나는 네 띠를 동일 것이요']},
+    {n:6,l:['해 뜨는 곳에서든지 지는 곳에서든지','나 밖에 다른 이가 없는 줄을 알게 하리라','나는 여호와라 다른 이가 없느니라']},
+    {n:7,l:['나는 빛도 짓고 어둠도 창조하며','나는 평안도 짓고 환난도 창조하나니','나는 여호와라','이 모든 일들을 행하는 자니라 하였노라']},
+    {n:8,l:['하늘이여 위로부터 공의를 뿌리며','구름이여 의를 부을지어다','땅이여 열려서 구원을 싹트게 하고','공의도 함께 움돋게 할지어다','나 여호와가 이 일을 창조하였느니라']}
+  ]}
+];
+const DEF='isa44'; // 링크로 처음 열었을 때 보여 줄 말씀
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let W,V,KEY,S,J;
+
+// 선포 순서 만들기
+const rng=g=>{const ns=g.map(v=>V[v].n);return ns.every((n,k)=>!k||n===ns[k-1]+1)?(ns.length>1?ns[0]+'~'+ns[ns.length-1]:ns[0])+'절':ns.join(', ')+'절'};
+function load(id){
+W=P.find(p=>p.id===id)||P.find(p=>p.id===DEF)||P[0];
+V=W.verses;KEY=W.key||'htp-'+W.id+'-log';S=[];J=[];
+J.push([0,'말씀 주소']);
+S.push({t:'intro',lab:'오늘 선포할 말씀'});
+const groups=[];
+for(let i=0;i<V.length;i+=3)groups.push(V.slice(i,i+3).map((_,k)=>i+k));
+groups.forEach(g=>{
+  g.forEach(v=>{
+    J.push([S.length,V[v].n+'절']);
+    V[v].l.forEach((_,li)=>{for(let r=1;r<=3;r++)S.push({t:'line',v,li,r,of:3,lab:V[v].n+'절 · 한 줄씩 ('+(li+1)+'/'+V[v].l.length+')'})});
+    for(let r=1;r<=3;r++)S.push({t:'verse',v,r,of:3,lab:V[v].n+'절 · 한 절 전체'});
+  });
+  J.push([S.length,rng(g)+' 이어서']);
+  for(let r=1;r<=2;r++)S.push({t:'group',g,r,of:2,lab:rng(g)+' · 이어서'});
+});
+J.push([S.length,'전체 선포']);
+S.push({t:'all',g:V.map((_,i)=>i),r:1,of:1,lab:'오늘 말씀 전체 선포'});
+S.push({t:'done',lab:'선포 완료'});
+$('jump').innerHTML='<option value="">선택</option>'+J.map(([i,t])=>`<option value="${i}">${esc(t)}</option>`).join('');
+document.title=W.ref+' · 말씀 암송 선포';
+$('ps').innerHTML=P.map(p=>`<button data-p="${p.id}" class="${p===W?'on':''}">${esc(p.tag)}${p.sub?`<small>${esc(p.sub)}</small>`:''}</button>`).join('');
+}
+
+let st={mode:'say',p:'',i:0,auto:'0',snd:'drop',cv:0,lv:'hint',typed:'',rev:[],graded:false};
+let tm=0,ac=null;
+
+// 소리 한 음: f 시작 음높이, to 끝 음높이(미끄러짐), at 시작 시점, d 길이, v 크기, w 파형
+function tone({f,to,at=0,d=0.6,v=0.22,w='sine'}){
+  const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();
+  o.type=w;o.frequency.setValueAtTime(f,t);
+  if(to)o.frequency.exponentialRampToValueAtTime(to,t+d*0.6);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(v,t+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g);g.connect(ac.destination);
+  o.start(t);o.stop(t+d+0.05);
+}
+// 넘길 때 나는 효과음 종류
+const SFX={
+  drop:()=>tone({f:500,to:1300,d:0.18,v:0.25}),
+  wood:()=>{tone({f:1050,to:700,d:0.09,v:0.3,w:'triangle'});tone({f:2100,d:0.04,v:0.06})},
+  chime:()=>{tone({f:1319,d:1.1,v:0.12});tone({f:1976,at:0.07,d:1,v:0.08})},
+  pop:()=>tone({f:380,to:160,d:0.12,v:0.3}),
+  bell:()=>tone({f:880,d:0.7}),
+  amen:()=>[784,988,1175].forEach((f,i)=>tone({f,at:i*0.16,d:0.7}))
+};
+function ding(kind){
+  if(st.snd==='0')return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    (SFX[kind]||SFX[st.snd]||SFX.drop)();
+  }catch(e){}
+}
+
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const getLog=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const weekCount=l=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);const ws=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return l.filter(x=>x>=ws).length};
+const addLog=()=>{const l=getLog();l.push(today());try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}return l};
+
+const verseHTML=(v,on)=>`<p class="vn">${V[v].n}절</p>`+V[v].l.map((x,k)=>`<p class="ln${on==null||on===k?' on':''}">${esc(x)}</p>`).join('');
+
+function renderSay(){
+  clearTimeout(tm);
+  const s=S[st.i],c=$('card');
+  $('prog').style.width=(st.i/(S.length-1)*100)+'%';
+  $('stage').textContent=s.lab;
+  $('dots').innerHTML=s.of?Array.from({length:s.of},(_,k)=>`<b class="${k+1===s.r?'cur':k+1<s.r?'f':''}">${k+1}</b>`).join(''):'';
+  $('prev').disabled=st.i===0;
+  $('next').textContent=s.t==='done'?'처음부터':'다음';
+  let chars=0;
+  if(s.t==='done'){
+    const l=getLog(),t=today(),n=l.filter(d=>d===t).length;
+    c.className='card done';
+    c.innerHTML=`<h2>아멘!</h2><p>${esc(W.ref)} 선포를 마쳤어요.</p><p>오늘 ${n}번째 · 이번 주 ${weekCount(l)}번째 선포</p>
+      <div class="btns"><button class="pri" id="copy">톡방 인증 문구 복사</button><button id="again">처음부터 다시</button></div><p id="copied"></p>`;
+    return;
+  }
+  if(s.t==='intro'){c.className='card intro';c.innerHTML=`<p class="iref">${esc(W.ref)}</p>${W.say?`<p class="isay">${esc(W.say)}</p>`:''}`;chars=(W.say||W.ref).length}
+  else if(s.t==='line'){c.className='card';c.innerHTML=verseHTML(s.v,s.li);chars=V[s.v].l[s.li].length}
+  else if(s.t==='verse'){c.className='card';c.innerHTML=verseHTML(s.v);chars=V[s.v].l.join('').length}
+  else{c.className='card small';c.innerHTML=s.g.map(v=>verseHTML(v)).join('');chars=s.g.reduce((a,v)=>a+V[v].l.join('').length,0)}
+  const k=+st.auto;
+  if(k&&st.mode==='say')tm=setTimeout(next,1500+chars*k);
+}
+function go(i){
+  const was=st.i;
+  st.i=Math.max(0,Math.min(S.length-1,i));
+  if(S[st.i].t==='done'&&was!==st.i){addLog();ding('amen')}
+  else if(st.i>was)ding();
+  renderSay();
+}
+function next(){S[st.i].t==='done'?go(0):go(st.i+1)}
+
+// 확인하기
+function words(){
+  const vs=st.cv<0?V.map((_,i)=>i):[st.cv];
+  let k=0;
+  return vs.map(v=>({v,lines:V[v].l.map(x=>x.split(/\s+/).filter(Boolean).map(w=>({w,k:k++})))}));
+}
+const norm=w=>w.replace(/[^\p{L}\p{N}]/gu,'');
+function renderChk(){
+  $('vs').innerHTML=V.map((x,i)=>`<button data-v="${i}" class="${st.cv===i?'on':''}">${x.n}절</button>`).join('')+`<button data-v="-1" class="${st.cv<0?'on':''}">전체</button>`;
+  [...$('lv').children].forEach(b=>b.classList.toggle('on',b.dataset.lv===st.lv));
+  const typing=st.lv==='type';
+  $('typeBox').hidden=!typing;$('revealCtl').hidden=typing;
+  if($('typed').value!==st.typed)$('typed').value=st.typed;
+  const data=words(),rev=new Set(st.rev);
+  let res=null;
+  if(typing&&st.graded){
+    const all=data.flatMap(d=>d.lines.flat()),a=all.map(x=>norm(x.w)),b=st.typed.split(/\s+/).map(norm).filter(Boolean);
+    const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+    res=new Set();let i=0,j=0;
+    while(i<n&&j<m){if(a[i]===b[j]){res.add(i);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+    $('score').textContent=`${n}어절 중 ${res.size}어절 맞았어요 (${Math.round(res.size/n*100)}%)`+(res.size===n?' · 완벽해요!':' · 빨간 부분을 다시 외워 보세요.');
+  }else $('score').textContent='';
+  const c=$('ccard');
+  if(typing&&!st.graded){
+    c.className='card';
+    c.innerHTML=`<p class="lead">${data.map(d=>V[d.v].n+'절').join(', ')} 말씀을 아래 칸에 외운 대로 적은 뒤 ‘맞춰 보기’를 눌러 보세요.</p>`;
+    return;
+  }
+  c.className='card '+(typing?'':st.lv+'-lv');
+  c.innerHTML=data.map(d=>`<p class="vn">${V[d.v].n}절</p>`+d.lines.map(ws=>`<p class="ln">${ws.map(x=>{
+    const ch=[...x.w],cls=res?(res.has(x.k)?' ok':' miss'):(rev.has(x.k)?' r':'');
+    return `<span class="w${cls}" data-k="${x.k}"><b>${esc(ch[0])}</b><i>${esc(ch.slice(1).join(''))}</i></span>`}).join('')}</p>`).join('')).join('');
+}
+
+function setMode(m){
+  st.mode=m;
+  $('say').hidden=m!=='say';$('chk').hidden=m!=='chk';
+  $('tSay').classList.toggle('on',m==='say');$('tChk').classList.toggle('on',m==='chk');
+  m==='say'?renderSay():(clearTimeout(tm),renderChk());
+}
+
+// 이벤트
+$('tSay').onclick=()=>setMode('say');
+$('tChk').onclick=()=>setMode('chk');
+$('next').onclick=next;
+$('prev').onclick=()=>go(st.i-1);
+$('card').addEventListener('click',e=>{
+  if(e.target.id==='copy'){
+    const txt='선포완료';
+    navigator.clipboard.writeText(txt).then(()=>{$('copied').textContent='복사했어요. 톡방에 붙여 넣어 주세요.'},()=>{$('copied').textContent='복사가 안 되면 이 문구를 길게 눌러 복사하세요: '+txt});
+    return;
+  }
+  if(e.target.id==='again'){go(0);return}
+  if(S[st.i].t!=='done')next();
+});
+$('auto').onchange=e=>{st.auto=e.target.value;renderSay()};
+$('snd').onchange=e=>{st.snd=e.target.value;ding()};
+$('jump').onchange=e=>{if(e.target.value!=='')go(+e.target.value);e.target.value=''};
+addEventListener('keydown',e=>{
+  if(st.mode!=='say'||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(st.i-1)}
+});
+$('vs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cv=+b.dataset.v;st.rev=[];st.graded=false;renderChk()};
+$('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.lv=b.dataset.lv;st.rev=[];st.graded=false;renderChk()};
+$('ccard').onclick=e=>{const w=e.target.closest('.w');if(!w||st.lv==='type')return;const k=+w.dataset.k,s=new Set(st.rev);s.has(k)?s.delete(k):s.add(k);st.rev=[...s];renderChk()};
+$('showAll').onclick=()=>{st.rev=words().flatMap(d=>d.lines.flat().map(x=>x.k));renderChk()};
+$('hideAll').onclick=()=>{st.rev=[];renderChk()};
+$('typed').oninput=e=>{st.typed=e.target.value;if(st.graded){st.graded=false;renderChk()}};
+$('grade').onclick=()=>{st.graded=true;renderChk()};
+$('clr').onclick=()=>{st.typed='';st.graded=false;renderChk();$('typed').focus()};
+
+// 말씀 바꾸기 (주소 끝 #isa44, #isa45 로도 바로 열려요)
+const hashId=()=>{const x=location.hash.slice(1);return P.some(p=>p.id===x)?x:''};
+function pick(id){
+  if(W&&W.id===id)return;
+  load(id);
+  Object.assign(st,{p:W.id,i:0,cv:0,rev:[],graded:false,typed:''});
+  try{if(location.hash!=='#'+W.id)history.replaceState(null,'','#'+W.id)}catch(e){}
+  setMode(st.mode);
+}
+$('ps').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.p)};
+addEventListener('hashchange',()=>{const x=hashId();if(x)pick(x)});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>st);
+const boot=d=>{Object.assign(st,d||{});load(hashId()||st.p||DEF);if(st.p!==W.id){Object.assign(st,{i:0,cv:0,rev:[],typed:'',graded:false})}st.p=W.id;if(!(st.i>=0&&st.i<S.length))st.i=0;if(!(st.cv>=-1&&st.cv<V.length))st.cv=0;$('auto').value=st.auto;if(!(st.snd in SFX)&&st.snd!=='0')st.snd='drop';$('snd').value=st.snd;setMode(st.mode)};
+h?.ready?h.ready(boot):boot(h?.data??{});
+}
+</script>
+<div class="inst" id="inst" hidden>
+  <button id="instBtn">바탕화면에 아이콘 만들기</button>
+  <p id="instMsg" role="status" hidden></p>
+</div>
+<script>
+// 휴대폰 바탕화면에 아이콘 만들기
+{
+  const box=document.getElementById('inst'),msg=document.getElementById('instMsg'),ua=navigator.userAgent;
+  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  let ask=null;
+  const say=t=>{msg.textContent=t;msg.hidden=false};
+  box.hidden=installed;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+  addEventListener('appinstalled',()=>{box.hidden=true});
+  document.getElementById('instBtn').onclick=async()=>{
+    if(ask){const e=ask;ask=null;e.prompt();await e.userChoice;return}
+    if(/KAKAOTALK/i.test(ua))say('카카오톡 안에서는 아이콘을 만들 수 없어요. 화면의 메뉴에서 ‘다른 브라우저로 열기’를 누른 뒤, 열린 화면에서 이 버튼을 다시 눌러 주세요.');
+    else if(ios)say('사파리의 공유 버튼(네모에서 화살표가 위로 나온 모양)을 누르고, ‘홈 화면에 추가’ → ‘추가’를 눌러 주세요.');
+    else say('브라우저 메뉴(⋮ 또는 ☰)를 누르고, ‘홈 화면에 추가’ 또는 ‘앱 설치’를 눌러 주세요.');
+  };
+}
+</script>
+</body>
+</html>

@@ -6,20 +6,19 @@
 <title>Holy Top Priority 말씀 암송 선포</title>
 
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
+@font-face{font-family:'Jeju Gothic';font-weight:400;font-display:swap;src:local('Jeju Gothic'),url(https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/jejugothic/JejuGothic-Regular.ttf) format('truetype')}
 :root{color-scheme:light dark;--bg:light-dark(#0f3d2b,#0a2419);--card:light-dark(#fffdf6,#13261c);--ink:light-dark(#1b2a22,#eef3ea);--soft:light-dark(#7d8c83,#7f978a);--acc:#f3c13a;--on:light-dark(#0f3d2b,#f3c13a);--mask:light-dark(#dfe6dc,#2a4034);--bad:light-dark(#c2410c,#fb923c);--ok:light-dark(#15803d,#86efac);--dark:#14281d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#f4f1e4;font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--bg);color:#f4f1e4;font:16px/1.55 'Jeju Gothic',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 header,main{max-width:760px;margin:0 auto;padding:0 16px}
 header{padding-top:20px}
 .wk{margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid #fff;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
 .htp{font-weight:700;font-size:17px;color:#fff}
 .htp b{font-weight:700}
-h1{margin:2px 0 14px;font:700 clamp(28px,6vw,40px)/1.1 'Gowun Batang',serif;color:#fff}
+h1{margin:2px 0 14px;font:400 clamp(28px,6vw,40px)/1.1 'Jeju Gothic',sans-serif;color:#fff}
 .tabs,.seg{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:14px}
 .tabs button,.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:#dfe9e0;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .tabs .on,.seg .on{background:var(--acc);color:var(--dark)}
@@ -31,12 +30,12 @@ main{padding-bottom:40px}
 #dots b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.35);color:#cfdccf;font-size:15px}
 #dots b.f{background:rgba(243,193,58,.3);border-color:transparent;color:#fff}
 #dots b.cur{background:var(--acc);border-color:var(--acc);color:var(--dark)}
-.card{background:var(--card);color:var(--ink);border-radius:22px;padding:28px 22px;min-height:min(38vh,420px);display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:28px 22px;min-height:min(32vh,420px);display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .vn{margin:0 0 10px;color:var(--soft);font-weight:700;font-size:15px}
-.ln{word-break:keep-all;overflow-wrap:anywhere;margin:0 0 .3em;font:700 clamp(24px,5.6vw,36px)/1.45 'Gowun Batang',serif;color:var(--soft);opacity:.4;transition:opacity .2s}
+.ln{word-break:keep-all;overflow-wrap:anywhere;margin:0 0 .3em;font:400 clamp(24px,5.6vw,36px)/1.45 'Jeju Gothic',sans-serif;color:var(--soft);opacity:.4;transition:opacity .2s}
 .ln.on{color:var(--on);opacity:1}
 .intro{text-align:center}
-.iref{margin:0 0 14px;font:700 clamp(30px,7.5vw,46px)/1.2 'Gowun Batang',serif;color:var(--on);word-break:keep-all}
+.iref{margin:0 0 14px;font:400 clamp(30px,7.5vw,46px)/1.2 'Jeju Gothic',sans-serif;color:var(--on);word-break:keep-all}
 .isay{margin:0;font-size:clamp(17px,4.2vw,22px);font-weight:700;color:var(--ink);word-break:keep-all}
 .small .ln{font-size:clamp(17px,3.9vw,23px);margin-bottom:.1em}
 .small .vn{margin:14px 0 2px}
@@ -51,7 +50,7 @@ button:disabled{opacity:.35;cursor:default}
 select{font-family:inherit;font-size:16px;min-height:44px;border-radius:10px;padding:0 10px;border:0;background:#fff;color:var(--dark)}
 .hint,.note{font-size:14px;color:#a9c0b1;margin:12px 0 0}
 .done{text-align:center;cursor:default}
-.done h2{font:700 52px/1.1 'Gowun Batang',serif;color:var(--on);margin:0 0 10px}
+.done h2{font:400 52px/1.1 'Jeju Gothic',sans-serif;color:var(--on);margin:0 0 10px}
 .done p{margin:0 0 6px;font-size:17px}
 .done .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .done button{min-height:50px;padding:0 20px;border-radius:12px;border:2px solid var(--on);background:none;color:var(--on);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
@@ -60,7 +59,7 @@ select{font-family:inherit;font-size:16px;min-height:44px;border-radius:10px;pad
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
 .chips button{min-width:54px;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:none;color:#fff;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .chips .on{background:#fff;color:var(--dark);border-color:#fff}
-.ps{margin:0 0 14px}.ps button small{font-weight:400;opacity:.8;margin-left:4px}
+.ps{margin:0 0 14px}
 #ccard{cursor:auto;justify-content:flex-start;min-height:auto;margin-top:12px;user-select:text}
 #ccard .ln{opacity:1;color:var(--ink);font-size:clamp(20px,4.6vw,28px)}
 .w{cursor:pointer;margin-right:.25em;border-radius:5px}
@@ -69,7 +68,7 @@ select{font-family:inherit;font-size:16px;min-height:44px;border-radius:10px;pad
 .hint-lv .w:not(.r) i{border-radius:0 5px 5px 0}
 .w.ok{color:var(--ok)}.w.miss{color:var(--bad);text-decoration:underline wavy}
 .w b,.w i{font-weight:inherit;font-style:normal}
-textarea{display:block;width:100%;min-height:170px;font:17px/1.6 'Noto Sans KR',sans-serif;border-radius:14px;padding:14px;border:0;margin-top:12px;background:var(--card);color:var(--ink);resize:vertical}
+textarea{display:block;width:100%;min-height:170px;font:17px/1.6 'Jeju Gothic',sans-serif;border-radius:14px;padding:14px;border:0;margin-top:12px;background:var(--card);color:var(--ink);resize:vertical}
 #score{color:#fff;font-weight:700;font-size:17px;margin:12px 0 0}
 .lead{margin:0;color:var(--soft);font-size:15px}
 .shb{display:grid;gap:12px;margin:18px 0 14px}
@@ -77,11 +76,16 @@ textarea{display:block;width:100%;min-height:170px;font:17px/1.6 'Noto Sans KR',
 .shb .on{background:#fff;color:var(--dark);border-color:#fff}
 .shc{min-height:0;cursor:default;gap:10px;text-align:center;padding:16px 18px;position:sticky;top:8px;z-index:1}
 .sht{margin-top:14px;cursor:auto;user-select:text;justify-content:flex-start}
-.sht .shr{margin:0 0 16px;text-align:center;font:700 clamp(22px,5.4vw,30px)/1.3 'Gowun Batang',serif;color:var(--on);word-break:keep-all}
+.sht .shr{margin:0 0 16px;text-align:center;font:400 clamp(22px,5.4vw,30px)/1.3 'Jeju Gothic',sans-serif;color:var(--on);word-break:keep-all}
 .sht .ln.on{color:var(--ink)}
 .shc .lead{font-size:17px;font-weight:700;word-break:keep-all}
 .shc audio{width:100%}
 [hidden]{display:none!important}
+.pick{margin:0 0 6px;color:#fff;font-weight:700;font-size:16px}
+#ps,#sv,#vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px}
+#ps button,#sv button,#vs button{min-width:0;padding:0 2px;font-size:15px;line-height:1.2}
+.ps button small{display:block;margin:0;font-size:11px;font-weight:400;opacity:.9}
+#ccard{cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -101,6 +105,7 @@ textarea{display:block;width:100%;min-height:170px;font:17px/1.6 'Noto Sans KR',
 <body>
 <header>
   <p class="wk"><span><span class="htp"><b class="h">H</b>oly <b class="t">T</b>op <b class="p">P</b>riority</span> · 말씀 암송 선포</span></p>
+  <p class="pick">이사야</p>
   <div class="chips ps" id="ps" aria-label="말씀 고르기"></div>
   <nav class="tabs" aria-label="모드">
     <button id="tSay" class="on">선포하기</button>
@@ -141,7 +146,7 @@ textarea{display:block;width:100%;min-height:170px;font:17px/1.6 'Noto Sans KR',
       <div class="ctl"><button id="clr">지우기</button><button id="grade" class="pri">맞춰 보기</button></div>
       <p id="score"></p>
     </div>
-    <p class="note">가려진 어절을 누르면 하나씩 보여요. 따라 치기는 띄어쓰기와 문장부호는 빼고 어절 단위로 맞춰 봐요.</p>
+    <p class="note">말씀 카드의 빈 곳을 누르면 다음 절로 넘어가요. 가려진 어절을 누르면 하나씩 보여요. 따라 치기는 띄어쓰기와 문장부호는 빼고 어절 단위로 맞춰 봐요.</p>
   </section>
   <section id="shema" hidden>
     <div class="shb" id="shb"></div>
@@ -153,7 +158,85 @@ textarea{display:block;width:100%;min-height:170px;font:17px/1.6 'Noto Sans KR',
 // ── 말씀 목록: 새 말씀은 이 목록 끝에 같은 모양으로 더하면 돼요 ──
 // id: 영문 이름(링크 #뒤에 붙어요), tag: 버튼 이름, ref: 제목, verses: 절 번호(n)와 줄(l), au: 쉐마 음원 파일 [쉐마 듣기, 함께 선포하기]
 const P=[
- {id:'isa44',tag:'이사야 44장',sub:'',ref:'이사야 44:1~8, 28절',say:'이사야 44장 1절부터 8절, 28절 말씀',au:['shema-isa44.mp3','together-isa44.mp3'],key:'htp-w13-log',
+ {id:'isa7',tag:'7장',sub:'',ref:'이사야 7:14절',say:'이사야 7장 14절 말씀',au:['shema-isa7.mp3','together-isa7.mp3'],
+  verses:[
+    {n:14,l:['그러므로 주께서 친히 징조를','너희에게 주실 것이라','보라 처녀가 잉태하여','아들을 낳을 것이요','그 이름을 임마누엘이라 하리라']}
+  ]},
+ {id:'isa9',tag:'9장',sub:'',ref:'이사야 9:6, 7절',say:'이사야 9장 6절, 7절 말씀',au:['shema-isa9.mp3','together-isa9.mp3'],
+  verses:[
+    {n:6,l:['이는 한 아기가 우리에게 났고','한 아들을 우리에게 주신 바 되었는데','그의 어깨에는 정사를 메었고','그의 이름은 기묘자라, 모사라,','전능하신 하나님이라,','영존하시는 아버지라,','평강의 왕이라 할 것임이라']},
+    {n:7,l:['그 정사와 평강의 더함이 무궁하며','또 다윗의 왕좌와','그의 나라에 군림하여','그 나라를 굳게 세우고','지금 이후로 영원히 정의와 공의로','그것을 보존하실 것이라','만군의 여호와의 열심이','이를 이루시리라']}
+  ]},
+ {id:'isa10',tag:'10장',sub:'',ref:'이사야 10:15절',say:'이사야 10장 15절 말씀',au:['shema-isa10.mp3','together-isa10.mp3'],
+  verses:[
+    {n:15,l:['도끼가 어찌 찍는 자에게','스스로 자랑하겠으며','톱이 어찌 켜는 자에게','스스로 큰 체하겠느냐','이는 막대기가','자기를 드는 자를 움직이려 하며','몽둥이가 나무 아닌 사람을','들려 함과 같음이로다']}
+  ]},
+ {id:'isa11',tag:'11장',sub:'',ref:'이사야 11:1~16절',say:'이사야 11장 1절부터 16절까지 말씀',au:['shema-isa11.mp3','together-isa11.mp3'],
+  verses:[
+    {n:1,l:['이새의 줄기에서 한 싹이 나며','그 뿌리에서 한 가지가 나서 결실할 것이요']},
+    {n:2,l:['그의 위에 여호와의 영','곧 지혜와 총명의 영이요 모략과 재능의 영이요','지식과 여호와를 경외하는 영이 강림하시리니']},
+    {n:3,l:['그가 여호와를 경외함으로','즐거움을 삼을 것이며','그의 눈에 보이는 대로 심판하지 아니하며','그의 귀에 들리는 대로 판단하지 아니하며']},
+    {n:4,l:['공의로 가난한 자를 심판하며','정직으로 세상의 겸손한 자를 판단할 것이며','그의 입의 막대기로 세상을 치며','그의 입술의 기운으로 악인을 죽일 것이며']},
+    {n:5,l:['공의로 그의 허리띠를 삼으며','성실로 그의 몸의 띠를 삼으리라']},
+    {n:6,l:['그 때에 이리가 어린 양과 함께 살며','표범이 어린 염소와 함께 누우며','송아지와 어린 사자와','살진 짐승이 함께 있어','어린 아이에게 끌리며']},
+    {n:7,l:['암소와 곰이 함께 먹으며','그것들의 새끼가 함께 엎드리며','사자가 소처럼 풀을 먹을 것이며']},
+    {n:8,l:['젖 먹는 아이가','독사의 구멍에서 장난하며','젖 뗀 어린 아이가','독사의 굴에 손을 넣을 것이라']},
+    {n:9,l:['내 거룩한 산 모든 곳에서','해 됨도 없고 상함도 없을 것이니','이는 물이 바다를 덮음 같이','여호와를 아는 지식이','세상에 충만할 것임이니라']},
+    {n:10,l:['그 날에 이새의 뿌리에서 한 싹이 나서','만민의 기치로 설 것이요','열방이 그에게로 돌아오리니','그가 거한 곳이 영화로우리라']},
+    {n:11,l:['그 날에 주께서 다시 그의 손을 펴사','그의 남은 백성을 앗수르와 애굽과','바드로스와 구스와 엘람과 시날과 하맛과','바다 섬들에서 돌아오게 하실 것이라']},
+    {n:12,l:['여호와께서 열방을 향하여 기치를 세우시고','이스라엘의 쫓긴 자들을 모으시며','땅 사방에서 유다의 흩어진 자들을 모으시리니']},
+    {n:13,l:['에브라임의 질투는 없어지고','유다를 괴롭게 하던 자들은 끊어지며','에브라임은 유다를 질투하지 아니하며','유다는 에브라임을 괴롭게 하지 아니할 것이요']},
+    {n:14,l:['그들이 서쪽으로 블레셋 사람들의','어깨에 날아 앉고','함께 동방 백성을 노략하며','에돔과 모압에 손을 대며','암몬 자손을 자기에게 복종시키리라']},
+    {n:15,l:['여호와께서 애굽 해만을 말리시고','그의 손을 유브라데 하수 위에 흔들어','뜨거운 바람을 일으켜','그 하수를 쳐 일곱 갈래로 나누어','신을 신고 건너가게 하실 것이라']},
+    {n:16,l:['그의 남아 있는 백성','곧 앗수르에서 남은 자들을 위하여','큰 길이 있게 하시되','이스라엘이 애굽 땅에서','나오던 날과 같게 하시리라']}
+  ]},
+ {id:'isa12',tag:'12장',sub:'',ref:'이사야 12:1~6절',say:'이사야 12장 1절부터 6절까지 말씀',au:['shema-isa12.mp3','together-isa12.mp3'],
+  verses:[
+    {n:1,l:['그 날에 네가 말하기를','여호와여 주께서 전에는','내게 노하셨사오나','이제는 주의 진노가 돌아섰고','또 주께서 나를 안위하시오니','내가 주께 감사하겠나이다 할 것이니라']},
+    {n:2,l:['보라 하나님은 나의 구원이시라','내가 신뢰하고 두려움이 없으리니','주 여호와는 나의 힘이시며','나의 노래시며','나의 구원이심이라']},
+    {n:3,l:['그러므로 너희가 기쁨으로','구원의 우물들에서','물을 길으리로다']},
+    {n:4,l:['그 날에 너희가 또 말하기를','여호와께 감사하라','그의 이름을 부르며','그의 행하심을 만국 중에 선포하며','그의 이름이 높다 하라']},
+    {n:5,l:['여호와를 찬송할 것은','극히 아름다운 일을 하셨음이니','이를 온 땅에 알게 할지어다']},
+    {n:6,l:['시온의 주민아 소리 높여 부르라','이스라엘의 거룩하신 이가','너희 중에서 크심이니라 할 것이니라']}
+  ]},
+ {id:'isa26',tag:'26장',sub:'',ref:'이사야 26:3, 4절',say:'이사야 26장 3절, 4절 말씀',au:['shema-isa26.mp3','together-isa26.mp3'],
+  verses:[
+    {n:3,l:['주께서 심지가 견고한 자를','평강하고 평강하도록 지키시리니','이는 그가 주를 신뢰함이니이다']},
+    {n:4,l:['너희는 여호와를 영원히 신뢰하라','주 여호와는','영원한 반석이심이로다']}
+  ]},
+ {id:'isa29',tag:'29장',sub:'',ref:'이사야 29:15, 16절',say:'이사야 29장 15절, 16절 말씀',au:['shema-isa29.mp3','together-isa29.mp3'],
+  verses:[
+    {n:15,l:['자기의 계획을','여호와께 깊이 숨기려 하는 자들은','화 있을진저','그들의 일을 어두운 데에서','행하며 이르기를','누가 우리를 보랴','누가 우리를 알랴 하니']},
+    {n:16,l:['너희의 패역함이 심하도다','토기장이를 어찌 진흙 같이 여기겠느냐','지음을 받은 물건이','어찌 자기를 지은 이에게 대하여 이르기를','그가 나를 짓지 아니하였다 하겠으며','빚음을 받은 물건이','자기를 빚은 이에게 대하여 이르기를','그가 총명이 없다 하겠느냐']}
+  ]},
+ {id:'isa40',tag:'40장',sub:'',ref:'이사야 40:1~5절',say:'이사야 40장 1절부터 5절까지 말씀',au:['shema-isa40.mp3','together-isa40.mp3'],
+  verses:[
+    {n:1,l:['너희의 하나님이 이르시되','너희는 위로하라 내 백성을 위로하라']},
+    {n:2,l:['너희는 예루살렘의 마음에 닿도록 말하며','그것에게 외치라 그 노역의 때가 끝났고','그 죄악이 사함을 받았느니라','그의 모든 죄로 말미암아','여호와의 손에서 벌을 배나 받았느니라','할지니라 하시니라']},
+    {n:3,l:['외치는 자의 소리여 이르되','너희는 광야에서 여호와의 길을 예비하라','사막에서 우리 하나님의 대로를','평탄하게 하라']},
+    {n:4,l:['골짜기마다 돋우어지며','산마다, 언덕마다 낮아지며','고르지 아니한 곳이 평탄하게 되며','험한 곳이 평지가 될 것이요']},
+    {n:5,l:['여호와의 영광이 나타나고','모든 육체가 그것을 함께 보리라','이는 여호와의 입이 말씀하셨느니라']}
+  ]},
+ {id:'isa43a',tag:'43장',sub:'1~7절',ref:'이사야 43:1~7절',say:'이사야 43장 1절부터 7절까지 말씀',au:['','together-isa43a.mp3'],
+  verses:[
+    {n:1,l:['야곱아 너를 창조하신 여호와께서','지금 말씀하시느니라','이스라엘아 너를 지으신 이가 말씀하시느니라','너는 두려워하지 말라','내가 너를 구속하였고','내가 너를 지명하여 불렀나니','너는 내 것이라']},
+    {n:2,l:['네가 물 가운데로 지날 때에','내가 너와 함께 할 것이라','강을 건널 때에','물이 너를 침몰하지 못할 것이며','네가 불 가운데로 지날 때에','타지도 아니할 것이요','불꽃이 너를 사르지도 못하리니']},
+    {n:3,l:['대저 나는 여호와 네 하나님이요','이스라엘의 거룩한 이요','네 구원자임이라','내가 애굽을 너의 속량물로,','구스와 스바를 너를 대신하여 주었노라']},
+    {n:4,l:['네가 내 눈에 보배롭고 존귀하며','내가 너를 사랑하였은즉','내가 네 대신 사람들을 내어 주며','백성들이 네 생명을 대신하리니']},
+    {n:5,l:['두려워하지 말라 내가 너와 함께 하여','네 자손을 동쪽에서부터 오게 하며','서쪽에서부터 너를 모을 것이며']},
+    {n:6,l:['내가 북쪽에게 이르기를 내놓으라','남쪽에게 이르기를 가두어 두지 말라','내 아들들을 먼 곳에서 이끌며','내 딸들을 땅 끝에서 오게 하며']},
+    {n:7,l:['내 이름으로 불려지는 모든 자','곧 내가 내 영광을 위하여','창조한 자를 오게 하라','그를 내가 지었고','그를 내가 만들었느니라']}
+  ]},
+ {id:'isa43b',tag:'43장',sub:'10~15절',ref:'이사야 43:10~15절',say:'이사야 43장 10절부터 15절까지 말씀',au:['shema-isa43b.mp3','together-isa43b.mp3'],
+  verses:[
+    {n:10,l:['나 여호와가 말하노라','너희는 나의 증인,','나의 종으로 택함을 입었나니','이는 너희가 나를 알고 믿으며','내가 그인 줄 깨닫게 하려 함이라','나의 전에 지음을 받은 신이 없었느니라','나의 후에도 없으리라']},
+    {n:11,l:['나 곧 나는 여호와라','나 외에 구원자가 없느니라']},
+    {n:12,l:['내가 알려 주었으며','구원하였으며 보였고','너희 중에 다른 신이 없었나니','그러므로 너희는 나의 증인이요','나는 하나님이니라 여호와의 말씀이니라']},
+    {n:13,l:['과연 태초로부터 나는 그이니','내 손에서 건질 자가 없도다','내가 행하리니 누가 막으리요']},
+    {n:14,l:['너희의 구속자요','이스라엘의 거룩한 이 여호와가 말하노라','너희를 위하여','내가 바벨론에 사람을 보내어','모든 갈대아 사람에게','자기들이 연락하던 배를 타고','도망하여 내려가게 하리라']},
+    {n:15,l:['나는 여호와 너희의 거룩한 이요','이스라엘의 창조자요','너희의 왕이니라']}
+  ]},
+ {id:'isa44',tag:'44장',sub:'',ref:'이사야 44:1~8, 28절',say:'이사야 44장 1절부터 8절, 28절 말씀',au:['shema-isa44.mp3','together-isa44.mp3'],key:'htp-w13-log',
   verses:[
     {n:1,l:['나의 종 야곱, 내가 택한 이스라엘아','이제 들으라']},
     {n:2,l:['너를 만들고 너를 모태에서부터 지어 낸','너를 도와 줄 여호와가 이같이 말하노라','나의 종 야곱, 내가 택한 여수룬아 두려워하지 말라']},
@@ -165,7 +248,7 @@ const P=[
     {n:8,l:['너희는 두려워하지 말며 겁내지 말라','내가 예로부터 너희에게 듣게 하지 아니하였느냐 알리지 아니하였느냐','너희는 나의 증인이라','나 외에 신이 있겠느냐','과연 반석은 없나니','다른 신이 있음을 내가 알지 못하노라']},
     {n:28,l:['고레스에 대하여는 이르기를','내 목자라 그가 나의 모든 기쁨을 성취하리라 하며','예루살렘에 대하여는 이르기를','중건되리라 하며 성전에 대하여는','네 기초가 놓여지리라 하는 자니라']}
   ]},
- {id:'isa45',tag:'이사야 45장',sub:'',ref:'이사야 45:1~8절',say:'이사야 45장 1절부터 8절까지 말씀',au:['shema-isa45.mp3','together-isa45.mp3'],
+ {id:'isa45',tag:'45장',sub:'',ref:'이사야 45:1~8절',say:'이사야 45장 1절부터 8절까지 말씀',au:['shema-isa45.mp3','together-isa45.mp3'],
   verses:[
     {n:1,l:['여호와께서 그의 기름 부음을 받은','고레스에게 이같이 말씀하시되','내가 그의 오른손을 붙들고','그 앞에 열국을 항복하게 하며','내가 왕들의 허리를 풀어','그 앞에 문들을 열고','성문들이 닫히지 못하게 하리라']},
     {n:2,l:['내가 너보다 앞서 가서','험한 곳을 평탄하게 하며','놋문을 쳐서 부수며 쇠빗장을 꺾고']},
@@ -198,6 +281,7 @@ groups.forEach(g=>{
     V[v].l.forEach((_,li)=>{for(let r=1;r<=3;r++)S.push({t:'line',v,li,r,of:3,lab:V[v].n+'절 · 한 줄씩 ('+(li+1)+'/'+V[v].l.length+')'})});
     for(let r=1;r<=3;r++)S.push({t:'verse',v,r,of:3,lab:V[v].n+'절 · 한 절 전체'});
   });
+  if(g.length<2)return;
   J.push([S.length,rng(g)+' 이어서']);
   for(let r=1;r<=2;r++)S.push({t:'group',g,r,of:2,lab:rng(g)+' · 이어서'});
 });
@@ -327,7 +411,7 @@ function renderShema(){
 const shMsg=t=>{$('shm').textContent=t};
 function resetShema(){$('sha').pause();$('sha').hidden=true;shi=-1}
 function playShema(i){
-  const a=$('sha'),x={t:W.tag+' · '+SH[i],src:(W.au||[])[i]};
+  const a=$('sha'),x={t:W.ref+' · '+SH[i],src:(W.au||[])[i]};
   if(i===shi&&x.src&&!a.hidden){a.paused?a.play().catch(()=>{}):a.pause();return}
   a.pause();shi=i;a.hidden=!x.src;
   if(!x.src){shMsg(x.t+' 음원을 준비하고 있어요.');renderShema();return}
@@ -377,7 +461,21 @@ addEventListener('keydown',e=>{
 });
 $('vs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cv=+b.dataset.v;st.rev=[];st.graded=false;renderChk()};
 $('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.lv=b.dataset.lv;st.rev=[];st.graded=false;renderChk()};
-$('ccard').onclick=e=>{const w=e.target.closest('.w');if(!w||st.lv==='type')return;const k=+w.dataset.k,s=new Set(st.rev);s.has(k)?s.delete(k):s.add(k);st.rev=[...s];renderChk()};
+// 확인하기: 다음 절로 (마지막 절 → 전체 → 첫 절)
+function nextChk(){
+  st.cv=st.cv<0?0:st.cv+1<V.length?st.cv+1:V.length>1?-1:0;
+  st.rev=[];st.graded=false;st.typed='';ding();renderChk();
+}
+// 카드의 빈 곳을 누르면 다음 절, 가려진 어절을 누르면 그 어절만 보여요
+$('ccard').onclick=e=>{
+  if(String(getSelection()))return;
+  if(st.lv==='type'){if(st.graded||!st.typed.trim())nextChk();return}
+  const all=[...$('ccard').querySelectorAll('.w')],s=new Set(st.rev);
+  if(s.size>=all.length){nextChk();return}
+  const near=8,w=e.target.closest('.w')||all.find(x=>[...x.getClientRects()].some(r=>e.clientX>r.left-near&&e.clientX<r.right+near&&e.clientY>r.top-near&&e.clientY<r.bottom+near));
+  if(!w){nextChk();return}
+  const k=+w.dataset.k;s.has(k)?s.delete(k):s.add(k);st.rev=[...s];renderChk();
+};
 $('showAll').onclick=()=>{st.rev=words().flatMap(d=>d.lines.flat().map(x=>x.k));renderChk()};
 $('hideAll').onclick=()=>{st.rev=[];renderChk()};
 $('typed').oninput=e=>{st.typed=e.target.value;if(st.graded){st.graded=false;renderChk()}};
